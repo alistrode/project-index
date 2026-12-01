@@ -1,0 +1,8 @@
+*.log
+pool.json
+data.json
+controls.json
+profile/
+profile2/
+node_modules/
+*.png

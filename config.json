@@ -1,0 +1,21 @@
+{
+    "chrome":  "C:/Program Files/Google/Chrome/Application/chrome.exe",
+    "playwrightCore":  "D:/xxm/alipay-order-bot/node_modules/playwright-core",
+    "profileDir":  "D:/xxm/alipay-order-bot/profile",
+    "orderPage":  "https://b.alipay.com/page/mbillexprod/trade/order/sold",
+    "pollMs":  500,
+    "matchWindowMinutes":  1440,
+    "webhookUrl":  "https://pay-172-197-177-73.sslip.io/api/pay/notify",
+    "webhookToken":  "9f2c7b1e4a6d8035c1e9f7a2b4d60813",
+    "adb":  "D:/xxm/ssh-relay-mobile-tools/platform-tools/adb.exe",
+    "device":  "10AD8J1CYZ002AA",
+    "deliverUnmatched":  true,
+    "httpPort":  8790,
+    "businessWebhookUrl":  "",
+    "businessWebhookToken":  "",
+    "shopPort":  8791,
+    "shopApiBase":  "http://172.197.177.73:38126",
+    "shopSecret":  "local-demo-secret-change-me",
+    "shopSshKey":  "D:/xxm/paypro/_build/hademekao.pem",
+    "shopSshHost":  "hademekao@172.197.177.73"
+}
