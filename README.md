@@ -1,6 +1,6 @@
 # alistrode 项目索引 · Project Index
 
-本页介绍 alistrode 各项目的定位、主要功能、分发包与代码来源。更新日期：2026-10-30。
+本页介绍 alistrode 各项目的定位、主要功能、分发包与代码来源。更新日期：2026-12-13。
 
 ## 项目地图
 
@@ -16,6 +16,7 @@
 - [虚拟机多桌面工作台（VM Unified GUI）](#vm-unified-gui) —  Ubuntu 虚拟机的多容器只使用一个统一图形界面和桌面。
 - [代码图谱分块库（Elixir SQLite Chunker）](#elixir-sqlite-chunker) — 连接 Elixir 函数块、SQLite 存储与图谱节点的代码编辑ai工具。
 - [远程电脑连接器 3.0（SSH Relay 3.0）](#ssh-relay-3.0) — 集成 MCP 工具的公网 SSH 中继与远程操作程序。
+- [远程电脑连接器 5.4（SSH Relay Pro 5.4）](#ssh-relay-5.4) — 双向配对、5 台并发与一键下载部署的桌面远程操作程序。
 - [远程电脑连接器 5.7（SSH Relay Pro 5.7）](#ssh-relay-5.7) — 支持设备配对、任务恢复与云端运行的远程电脑操作程序。
 - [远程电脑连接器 5.8（SSH Relay Pro 5.8）](#ssh-relay-5.8) — SSH Relay 系列的后续远程连接版本。
 - [系统装机助手（OpenDeploy）](#open-deploy) — 面向 PXVIRT 虚拟化系统的安装介质制作与部署恢复工具。
@@ -39,6 +40,7 @@
 | [虚拟机多桌面工作台（VM Unified GUI）](#vm-unified-gui) | 没包：有部署快照，非自包含环境 | 部分资料补传中 | 自有整合代码；修改 Xpra 与 xpra-html5 | 三个独立原生桌面同屏；统一桌面集中显示容器应用；共用一套宿主桌面依赖 |
 | [代码图谱分块库（Elixir SQLite Chunker）](#elixir-sqlite-chunker) | 没包：源码交付 | — | 已有 elixir-sqlite-chunker 工程；第三方上游未确认 | 按函数语法结构切块；节点所有权校验；逐块读写结果；块引用回写图谱，正文与密钥不进入图谱 |
 | [远程电脑连接器 3.0（SSH Relay 3.0）](#ssh-relay-3.0) | 有包：Windows / Linux | — | MCP SSH Manager（MIT）部分代码与工具定义；中继另行实现 | 公网中继、远程命令、文件传输、持久会话，以及供 AI 调用的 MCP 工具 |
+| [远程电脑连接器 5.4（SSH Relay Pro 5.4）](#ssh-relay-5.4) | 有包：Windows x64 | — | SSH Relay 系列延续开发；继承 MCP SSH Manager 部分代码 | 双向配对、近端/远端各 5 台并发、托盘后台与 SYSTEM 服务、37 个 MCP 工具、一键下载部署 |
 | [远程电脑连接器 5.7（SSH Relay Pro 5.7）](#ssh-relay-5.7) | 有包：Windows / Linux Cloud | — | SSH Relay 系列延续开发；继承 MCP SSH Manager 部分代码 | 已记住设备重连、持久任务查询与取消；修复心跳过期误停后台；桌面版与无桌面云端版 |
 | [远程电脑连接器 5.8（SSH Relay Pro 5.8）](#ssh-relay-5.8) | 没包：5.8 对应包 | 没传完 | SSH Relay 系列延续开发 | 设备连接与远程操作；本版本新增功能待上传完整后补充 |
 | [系统装机助手（OpenDeploy）](#open-deploy) | 有包：Windows 工具包 | 没传完 | OpenDeploy 工程；使用 PXVIRT、GRUB、VirtualBox 等组件；应用上游未确认 | 启动介质制作、指定目标盘安装、分阶段作业与恢复、VirtualBox 克隆机部署入口 |
@@ -258,6 +260,26 @@
 **来源：**部分工具定义和辅助代码源自 MCP SSH Manager（MIT），中继与适配另行实现；来源清单见 `source/docs/MCP-SOURCE-PROVENANCE.json`。
 
 **使用注意：**配对及连接资料只交给可信使用者；执行删除、部署等操作前确认远端目标。
+
+[返回项目地图](#项目地图)
+
+<a id="ssh-relay-5.4"></a>
+
+### 远程电脑连接器 5.4（SSH Relay Pro 5.4） · [项目仓库 ↗](https://github.com/alistrode/ssh-relay-5.4)
+
+通过一次性配对码把两台电脑连起来，把远程命令、会话、任务与文件操作交给 AI 客户端或本机 CLI；桌面界面与后台一起运行，关闭窗口后连接不中断。
+
+- **双向配对：**同一程序内分别开启“连接其他电脑”和“允许其他电脑连接本机”，两侧可同时启用；配对后保留设备身份与密钥，正常断线自动重连。
+- **并发槽位：**近端最多同时连接 5 台，远端最多允许 5 台已授权电脑同时操作；断开一台只影响该连接，授权记录保留。
+- **后台常驻：**关闭窗口只隐藏到托盘；Windows 可安装 SYSTEM 后台服务，首次一次 UAC，开机自动运行，界面登录后复用同一后台。
+- **远程操作：**命令执行（输出与退出码）、持久终端会话、任务与操作查询/取消、SFTP 文件传输与端口转发。
+- **MCP / CLI：**内置 37 个 MCP 工具，`MCP.cmd` 以 stdio 接入 AI 客户端，`CLI.cmd` 直接调用本机后台。
+
+**分发：**[Windows x64 自包含整合包](https://github.com/alistrode/ssh-relay-5.4/tree/main/packages/5.4) 内置 Electron 44.8.0、全部生产依赖与 WinSW 服务宿主，目标机器无需安装 Node.js / npm；`install\Deploy-SSHRelayPro.ps1` 一键完成下载、SHA256 校验、解压、后台服务安装、快捷方式与启动。Linux 需在 Linux 上从源码构建。
+
+**来源：**SSH Relay 系列延续开发，部分 MCP 工具定义与辅助代码继承 MCP SSH Manager（MIT）；来源清单见 `docs/MCP-SOURCE-PROVENANCE.json`。
+
+**使用注意：**配对码等同一次性授权凭据，只交给可信使用者；安装后台服务后不要移动程序目录；5.4 与 5.7 / 5.8 的协议、服务名与配置相互独立，不能互连。
 
 [返回项目地图](#项目地图)
 
