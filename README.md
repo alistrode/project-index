@@ -21,6 +21,8 @@
 - [远程电脑连接器 5.8（SSH Relay Pro 5.8）](#ssh-relay-5.8) — SSH Relay 系列的后续远程连接版本。
 - [系统装机助手（OpenDeploy）](#open-deploy) — 面向 PXVIRT 虚拟化系统的安装介质制作与部署恢复工具。
 - [历法台（Lifa）](#lifa) — 以津梁为地块，观太阳、太阴、群星、居舍、水文、天地、四季的本地观象台。
+- [纸飞机机器人（PaperPlane Bot）](#paperplane-bot) — Telegram 群管理、私聊客服工单、自助发卡、广播与定时推送的机器人。
+- [津梁中控台（Jinliang Console）](#jinliang-console) — 盯收录申请进度与站点匿名可审阅性的本地中控面板。
 - [待整理项目（Pending Project）](#pending) — 尚待补充项目资料的仓库入口。
 
 ## 项目对照表
@@ -46,6 +48,8 @@
 | [远程电脑连接器 5.8（SSH Relay Pro 5.8）](#ssh-relay-5.8) | 没包：5.8 对应包 | 没传完 | SSH Relay 系列延续开发 | 设备连接与远程操作；本版本新增功能待上传完整后补充 |
 | [系统装机助手（OpenDeploy）](#open-deploy) | 有包：Windows 工具包 | 没传完 | OpenDeploy 工程；使用 PXVIRT、GRUB、VirtualBox 等组件；应用上游未确认 | 启动介质制作、指定目标盘安装、分阶段作业与恢复、VirtualBox 克隆机部署入口 |
 | [历法台（Lifa）](#lifa) | 有包：Windows x64 | — | 独立实现；图标来自 Lucide（ISC）与 Fluent UI System Icons（MIT），后组合改色 | 星空星盘观象；太阴为主、群星为辅；七象与地块；数据越阈生节气；生产活动与手记 |
+| [纸飞机机器人（PaperPlane Bot）](#paperplane-bot) | 有包：Windows x64 | — | 独立实现；aiogram 3.22、aiohttp、SQLite 等依赖 | 群管理、客服工单、卡密商品与订单、人工收款 / 回调验签、广播与定时推送 |
+| [津梁中控台（Jinliang Console）](#jinliang-console) | 有包：Windows x64 | — | 独立实现；参考 Uptime Kuma、Gatus 与各榜单站站长中心的呈现方式 | 收录申请台账与回执；7 个端点匿名自检与历史；投稿素材；纯本地零依赖 |
 | [待整理项目（Pending Project）](#pending) | 没包 | 没传完 | 待补充 | 项目名称、功能与来源待补充 |
 
 ## 项目介绍
@@ -348,6 +352,44 @@ SSH Relay 系列后续版本，定位为设备配对、远程命令和文件传�
 **分发：** [Windows x64 自包含包](https://github.com/alistrode/lifa/releases) 内置 Node.js 运行时，解压后双击 `start.cmd`；源码运行需 Node.js ≥ 22.5。比价雷达库、中转哨塔目录、纸飞机机器人库是可选本地路径，缺失时对应来源显示“待/断”。地块（津梁）业务读数待接入。
 
 **来源：** 独立实现；日历外框来自 Lucide `calendar-days`（ISC），四格来自 Microsoft Fluent UI System Icons `grid`（MIT），组合改色后加上本项目自绘星盘环、星点与光晕。数据来自官方状态页、OpenRouter、Telegram 公共页、FRED 与本地库；未采用第三方运行时依赖。
+
+[返回项目地图](#项目地图)
+
+<a id="paperplane-bot"></a>
+
+### 纸飞机机器人（PaperPlane Bot） · [项目仓库 ↗](https://github.com/alistrode/paperplane-bot)
+
+Telegram 全功能机器人：在私聊与群组里处理群管理、客服工单、自助发卡与广播推送，运行数据落在本地 SQLite。
+
+- **群管理：**入群欢迎与验证、违禁词、反链接 / 反频道转发、防刷屏、警告累计、封禁 / 禁言 / 置顶 / 清理，管理日志与举报。
+- **私聊客服：**`/support` 工单、客服回复与关闭双向同步、FAQ 关键词自动回复，可指定客服内部群。
+- **自助发卡：**商品上架 / 下架、卡密批量导入与原子扣减；下单、付款确认、自动发卡与 `/mykeys` 找回；库存不足时先告知待补货。
+- **广播与推送：**全员用户 / 群组群发、发送前预览与进度、`/push` 定时推送、限速与 429 重试；支付回调支持 HMAC 验签与幂等。
+- **配置：**`.env` 填 `BOT_TOKEN` 与 `ADMIN_IDS`；`.env.example` 给出支付回调与数据路径等可选项。
+
+**分发：** [Windows x64 自包含包](https://github.com/alistrode/paperplane-bot/releases) 内置 Python 3.12 运行时与生产依赖，解压后双击 `start.bat`；首次运行会从模板创建 `.env`。源码运行需 Python 3.12 与 `requirements.txt`，测试见 `src/tests`。分发包不含真实 token、`data/`、日志或代理配置；校验与清单见 `release/`。
+
+**来源：** 独立实现；使用 aiogram 3.22（固定版本）、aiohttp、aiosqlite、APScheduler、pydantic-settings 等依赖，未附开源许可证。
+
+**使用注意：** 群管理需要机器人管理员权限；支付回调默认只监听 `127.0.0.1`，公网使用前需反代与 TLS；单实例运行（SQLite 不适合多进程同时写）。
+
+[返回项目地图](#项目地图)
+
+<a id="jinliang-console"></a>
+
+### 津梁中控台（Jinliang Console） · [项目仓库 ↗](https://github.com/alistrode/jinliang-console)
+
+本地面板：把收录申请的进度、回执与下一步和站点的匿名可审阅性放在一屏，数据落在本地 JSON。
+
+- **概览：**已投申请的状态 / 回执 / 下一步，按原因列出阻塞项，右上角显示“开门度”进度环。
+- **站点自检：**并发探测 `/`、`/pricing`、`/models`、`/api/pricing`、`/api/status`、`/robots.txt`、`/v1/models`，按审核员视角判 PASS/FAIL，保留最近 200 条历史。
+- **收录台账：**36 家榜单 / 目录 / 社区，可筛选搜索，状态与备注就地编辑并落盘。
+- **投稿素材：**一句话介绍、百字介绍与反链代码，一键复制。
+- **零依赖：**仅用 Python 标准库；只监听 `127.0.0.1`，不保存榜单站登录态或 API Key，不代替本人提交。
+
+**分发：** [Windows x64 自包含包](https://github.com/alistrode/jinliang-console/releases) 内置 Python 3.12 运行时，解压后双击 `start.cmd`，默认打开 `http://127.0.0.1:8778`；站点自检需本机可访问 `krysuyvovnonnece.cn`。源码运行需 Python 3.8+ 标准库。真实 `data/submissions.json`（账号 / 联系方式 / 回执）、`data/history.json` 与含本机提交信息的截图不随仓库或分发包上传。
+
+**来源：** 独立实现；状态灯与探测历史参考 Uptime Kuma，声明式检查表参考 Gatus，信息架构参考各榜单站站长中心；界面视觉（配色、worldtree 背景与 logo）取自津梁站点现有主题。未附开源许可证。
 
 [返回项目地图](#项目地图)
 
