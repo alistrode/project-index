@@ -24,6 +24,7 @@
 - [纸飞机机器人（PaperPlane Bot）](#paperplane-bot) — Telegram 群管理、私聊客服工单、自助发卡、广播与定时推送的机器人。
 - [津梁中控台（Jinliang Console）](#jinliang-console) — 盯收录申请进度与站点匿名可审阅性的本地中控面板。
 - [比价雷达（PriceRadar）](#price-radar) — 卡网 AI 订阅与谷歌 Gemini API 中转的公开价格比价工具。
+- [津梁token经济眼（Jinliang Token Eye）](#jinliang-token-eye) — 监测中国 AI API 中转与词元经济的宏观数据观测台。
 - [待整理项目（Pending Project）](#pending) — 尚待补充项目资料的仓库入口。
 
 ## 项目对照表
@@ -52,6 +53,7 @@
 | [纸飞机机器人（PaperPlane Bot）](#paperplane-bot) | 有包：Windows x64 | — | 独立实现；aiogram 3.22、aiohttp、SQLite 等依赖 | 群管理、客服工单、卡密商品与订单、人工收款 / 回调验签、广播与定时推送 |
 | [津梁中控台（Jinliang Console）](#jinliang-console) | 有包：Windows x64 | — | 独立实现；参考 Uptime Kuma、Gatus 与各榜单站站长中心的呈现方式 | 收录申请台账与回执；7 个端点匿名自检与历史；投稿素材；纯本地零依赖 |
 | [比价雷达（PriceRadar）](#price-radar) | 有包：Windows x64 | — | 独立实现；界面结构参考 priceai.cc；数据来自 OpenPrice、PriceAI、Jvlang 与 OpenRouter | 卡网订阅比价、Top 30、定时抓取；谷歌 Gemini 4 中转比价与倍率 |
+| [津梁token经济眼（Jinliang Token Eye）](#jinliang-token-eye) | 有包：Windows x64 | — | 独立实现；数据来自 Nasdaq、SEC、Treasury、BLS、国家统计局、Jvlang、OpenRouter 与公开检索 | 纳指与 AI 纳指、巨头账本、词元潮汐、中转图谱、利润与吞吐；Gemini 中转倍率台与同行情报简报 |
 | [待整理项目（Pending Project）](#pending) | 没包 | 没传完 | 待补充 | 项目名称、功能与来源待补充 |
 
 ## 项目介绍
@@ -409,6 +411,23 @@ Telegram 全功能机器人：在私聊与群组里处理群管理、客服工�
 **分发：** [Windows x64 自包含包](https://github.com/alistrode/price-radar/releases) 内置 Node.js 24.21.0 运行时，解压后双击 `start.cmd`，打开 `http://127.0.0.1:8787`；源码运行需 Node.js ≥ 22.5。真实数据库、日志、LXD 授权文件、导出与本机代理配置不随仓库或分发包上传；谷歌中转的公开调研快照随 `data/google/` 分发。
 
 **来源：** 独立实现；界面与交互结构参考 `priceai.cc/channels` 的浅色数据表格风格，逐项对照见 `CLONE_REPORT.md`。数据来自 OpenPrice、PriceAI、16688、独角数卡、Jvlang 与 OpenRouter。未附开源许可证。
+
+[返回项目地图](#项目地图)
+
+<a id="jinliang-token-eye"></a>
+
+### 津梁token经济眼（Jinliang Token Eye） · [项目仓库 ↗](https://github.com/alistrode/jinliang-token-eye)
+
+监测中国 AI API 中转与词元经济的宏观数据观测台，以统计学与金融学方法展示市场、公司、词元与中转行业数据。
+
+- **主刊：**纳指与 AI 纳指、QQQ 流动性与 10 年期美债；八家巨头的 10-K 财报、市值、HHI / CR4、净债务 / EBITDA 与现金流；词元调用量、中转站图谱、利润率与从业人口。
+- **倍率台：**接入 Jvlang 稳定榜 198 家 Gemini 站点的公开报价，按模型拆出有效倍率；支持筛选、关注、排序与两种计算口径，并对照 OpenRouter 官方参考价。
+- **同行情报台：**公开检索索引采集竞品内容，自动去重并写入情报库；报告页提供平台分布与钩子主题等图表，明细库支持 CRUD、证据与 CSV/JSON 导出。
+- **统计与边界：**Wilson 区间、Bootstrap、VaR / ES 与因子回归；来源簿与交叉验证明确标注通过、张力、口径差异和单一来源。公开报价不是成交价，榜单不是行业总体，不验证 API 真实性、资金或数据安全。
+
+**分发：** [Windows x64 自包含包](https://github.com/alistrode/jinliang-token-eye/releases) 内置 Node.js 24.22.3 运行时，解压后双击 `start.cmd`，默认打开 `http://127.0.0.1:4173`；源码运行需 Node.js ≥ 20。仓库与分发包只带脱敏源码、公开数据和运行时，不包含个人绝对路径、桌面快捷方式、定时任务配置、日志或密钥。
+
+**来源：** 独立实现；数据来自 Nasdaq、SEC EDGAR、美国财政部、BLS、国家统计局、国家数据局、中国信通院、Jvlang、Folkbench、LMSpeed、AITrustTools、OpenRouter 与公开网页检索。界面视觉对齐津梁中转站本站的 worldtree 主题。未附开源许可证。
 
 [返回项目地图](#项目地图)
 
