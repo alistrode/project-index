@@ -353,7 +353,7 @@ SSH Relay 系列后续版本，定位为设备配对、远程命令和文件传�
 - **节气：** 数据越阈自动生成的记录，不是黄历节气名；群星看相邻报价变动，太阴看中转哨塔倍率和 OpenRouter 价变，水文看公开频道新消息。
 - **生产活动与手记：** “抱·事”记录日期、居舍/渠道、活动、使用价值、交换价值与凭码；手记按符号、指标、值、单位、性质落一笔。
 
-**分发：** [Windows x64 自包含包](https://github.com/alistrode/lifa/releases) 内置 Node.js 运行时，解压后双击 `start.cmd`；源码运行需 Node.js ≥ 22.5。比价雷达库、中转哨塔目录、纸飞机机器人库是可选本地路径，缺失时对应来源显示“待/断”。地块（津梁）业务读数待接入。
+**分发：** [Windows x64 自包含包](https://github.com/alistrode/lifa/releases) 内置 Node.js 运行时，解压后双击 `start.cmd`；源码运行需 Node.js ≥ 22.5。分发包内附 `app/shortcuts/历法台.lnk` 桌面快捷方式原文件（含本机绝对路径；仓库内位于 `src/shortcuts/`）。比价雷达库、中转哨塔目录、纸飞机机器人库是可选本地路径，缺失时对应来源显示“待/断”。地块（津梁）业务读数待接入。
 
 **来源：** 独立实现；日历外框来自 Lucide `calendar-days`（ISC），四格来自 Microsoft Fluent UI System Icons `grid`（MIT），组合改色后加上本项目自绘星盘环、星点与光晕。数据来自官方状态页、OpenRouter、Telegram 公共页、FRED 与本地库；未采用第三方运行时依赖。
 
@@ -391,7 +391,7 @@ Telegram 全功能机器人：在私聊与群组里处理群管理、客服工�
 - **投稿素材：**一句话介绍、百字介绍与反链代码，一键复制。
 - **零依赖：**仅用 Python 标准库；只监听 `127.0.0.1`，不保存榜单站登录态或 API Key，不代替本人提交。
 
-**分发：** [Windows x64 自包含包](https://github.com/alistrode/jinliang-console/releases) 内置 Python 3.12 运行时，解压后双击 `start.cmd`，默认打开 `http://127.0.0.1:8778`；站点自检需本机可访问 `krysuyvovnonnece.cn`。源码运行需 Python 3.8+ 标准库。真实 `data/submissions.json`（账号 / 联系方式 / 回执）、`data/history.json` 与含本机提交信息的截图不随仓库或分发包上传。
+**分发：** [Windows x64 自包含包](https://github.com/alistrode/jinliang-console/releases) 内置 Python 3.12 运行时，解压后双击 `start.cmd`，默认打开 `http://127.0.0.1:8778`；站点自检需本机可访问 `krysuyvovnonnece.cn`。源码运行需 Python 3.8+ 标准库。分发包内附 `shortcuts/津梁中控台.lnk` 桌面快捷方式原文件（含本机绝对路径；仓库内位于 `src/shortcuts/`）。真实 `data/submissions.json`（账号 / 联系方式 / 回执）、`data/history.json` 与含本机提交信息的截图不随仓库或分发包上传。
 
 **来源：** 独立实现；状态灯与探测历史参考 Uptime Kuma，声明式检查表参考 Gatus，信息架构参考各榜单站站长中心；界面视觉（配色、worldtree 背景与 logo）取自津梁站点现有主题。未附开源许可证。
 
@@ -426,7 +426,7 @@ Telegram 全功能机器人：在私聊与群组里处理群管理、客服工�
 - **同行情报台：**公开检索索引采集竞品内容，自动去重并写入情报库；报告页提供平台分布与钩子主题等图表，明细库支持 CRUD、证据与 CSV/JSON 导出。
 - **统计与边界：**Wilson 区间、Bootstrap、VaR / ES 与因子回归；来源簿与交叉验证明确标注通过、张力、口径差异和单一来源。公开报价不是成交价，榜单不是行业总体，不验证 API 真实性、资金或数据安全。
 
-**分发：** [Windows x64 自包含包](https://github.com/alistrode/jinliang-token-eye/releases) 内置 Node.js 24.22.3 运行时，解压后双击 `start.cmd`，默认打开 `http://127.0.0.1:4173`；源码运行需 Node.js ≥ 20。仓库另保留 `shortcuts/` 下的三枚桌面快捷方式原文件（含本机绝对路径，不进入分发包）；分发包只带脱敏源码、公开数据和运行时，不包含定时任务配置、日志或密钥。
+**分发：** [Windows x64 自包含包](https://github.com/alistrode/jinliang-token-eye/releases) 内置 Node.js 24.22.3 运行时，解压后双击 `start.cmd`，默认打开 `http://127.0.0.1:4173`；源码运行需 Node.js ≥ 20。分发包随附 `shortcuts/` 下的三枚桌面快捷方式原文件（含本机绝对路径；仓库内位于 `src/shortcuts/`），同时保留脱敏源码、公开数据与运行时，不包含定时任务配置、日志或密钥。
 
 **来源：** 独立实现；数据来自 Nasdaq、SEC EDGAR、美国财政部、BLS、国家统计局、国家数据局、中国信通院、Jvlang、Folkbench、LMSpeed、AITrustTools、OpenRouter 与公开网页检索。界面视觉对齐津梁中转站本站的 worldtree 主题。未附开源许可证。
 
