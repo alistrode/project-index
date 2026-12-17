@@ -425,7 +425,7 @@ Telegram 全功能机器人：在私聊与群组里处理群管理、客服工�
 - **同行情报台：**公开检索索引采集竞品内容，自动去重并写入情报库；报告页提供平台分布与钩子主题等图表，明细库支持 CRUD、证据与 CSV/JSON 导出。
 - **统计与边界：**Wilson 区间、Bootstrap、VaR / ES 与因子回归；来源簿与交叉验证明确标注通过、张力、口径差异和单一来源。公开报价不是成交价，榜单不是行业总体，不验证 API 真实性、资金或数据安全。
 
-**分发：** [Windows x64 自包含包](https://github.com/alistrode/jinliang-token-eye/releases) 内置 Node.js 24.22.3 运行时，解压后双击 `start.cmd`，默认打开 `http://127.0.0.1:4173`；源码运行需 Node.js ≥ 20。仓库与分发包只带脱敏源码、公开数据和运行时，不包含个人绝对路径、桌面快捷方式、定时任务配置、日志或密钥。
+**分发：** [Windows x64 自包含包](https://github.com/alistrode/jinliang-token-eye/releases) 内置 Node.js 24.22.3 运行时，解压后双击 `start.cmd`，默认打开 `http://127.0.0.1:4173`；源码运行需 Node.js ≥ 20。仓库另保留 `shortcuts/` 下的三枚桌面快捷方式原文件（含本机绝对路径，不进入分发包）；分发包只带脱敏源码、公开数据和运行时，不包含定时任务配置、日志或密钥。
 
 **来源：** 独立实现；数据来自 Nasdaq、SEC EDGAR、美国财政部、BLS、国家统计局、国家数据局、中国信通院、Jvlang、Folkbench、LMSpeed、AITrustTools、OpenRouter 与公开网页检索。界面视觉对齐津梁中转站本站的 worldtree 主题。未附开源许可证。
 
