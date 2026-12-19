@@ -1,6 +1,6 @@
 # alistrode 项目索引 · Project Index
 
-本页介绍 alistrode 各项目的定位、主要功能、分发包与代码来源。更新日期：2026-12-17。
+本页介绍 alistrode 各项目的定位、主要功能、分发包与代码来源。更新日期：2026-12-19。
 
 ## 项目地图
 
@@ -25,6 +25,7 @@
 - [津梁中控台（Jinliang Console）](#jinliang-console) — 盯收录申请进度与站点匿名可审阅性的本地中控面板。
 - [比价雷达（PriceRadar）](#price-radar) — 卡网 AI 订阅与谷歌 Gemini / GLM API 中转的公开价格比价工具。
 - [津梁token经济眼（Jinliang Token Eye）](#jinliang-token-eye) — 监测中国 AI API 中转与词元经济的宏观数据观测台。
+- [AI老友爆料人（AI Old Friend Leak Desk）](#ai-laoyou-baoliaoren) — 雪窗报房式每日 AI 行业内参：读全文、做译笔、排报纸。
 - [待整理项目（Pending Project）](#pending) — 尚待补充项目资料的仓库入口。
 
 ## 项目对照表
@@ -54,6 +55,7 @@
 | [津梁中控台（Jinliang Console）](#jinliang-console) | 有包：Windows x64 | — | 独立实现；参考 Uptime Kuma、Gatus 与各榜单站站长中心的呈现方式 | 收录申请台账与回执；7 个端点匿名自检与历史；投稿素材；纯本地零依赖 |
 | [比价雷达（PriceRadar）](#price-radar) | 有包：Windows x64 | — | 独立实现；界面结构参考 priceai.cc；数据来自 OpenPrice、PriceAI、Jvlang 与 OpenRouter | 卡网订阅比价、Top 30、定时抓取；谷歌 Gemini 4 与 GLM 5.x 中转比价与倍率 |
 | [津梁token经济眼（Jinliang Token Eye）](#jinliang-token-eye) | 有包：Windows x64 | — | 独立实现；数据来自 Nasdaq、SEC、Treasury、BLS、国家统计局、Jvlang、OpenRouter 与公开检索 | 纳指与 AI 纳指、巨头账本、词元潮汐、中转图谱、利润与吞吐；Gemini 中转倍率台与同行情报简报 |
+| [AI老友爆料人（AI Old Friend Leak Desk）](#ai-laoyou-baoliaoren) | 没包：源码交付（Node.js 20+） | — | 独立实现；正文抽取、Google News 解码与翻译使用社区依赖；界面视觉对齐津梁 worldtree 主题 | 雪窗报房纸媒版式；27 源；全文抽取与中文译笔；线索台 / 信源台；三枚桌面快捷方式 |
 | [待整理项目（Pending Project）](#pending) | 没包 | 没传完 | 待补充 | 项目名称、功能与来源待补充 |
 
 ## 项目介绍
@@ -429,6 +431,23 @@ Telegram 全功能机器人：在私聊与群组里处理群管理、客服工�
 **分发：** [Windows x64 自包含包](https://github.com/alistrode/jinliang-token-eye/releases) 内置 Node.js 24.22.3 运行时，解压后双击 `start.cmd`，默认打开 `http://127.0.0.1:4173`；源码运行需 Node.js ≥ 20。分发包随附 `shortcuts/` 下的三枚桌面快捷方式原文件（含本机绝对路径；仓库内位于 `src/shortcuts/`），同时保留脱敏源码、公开数据与运行时，不包含定时任务配置、日志或密钥。
 
 **来源：** 独立实现；数据来自 Nasdaq、SEC EDGAR、美国财政部、BLS、国家统计局、国家数据局、中国信通院、Jvlang、Folkbench、LMSpeed、AITrustTools、OpenRouter 与公开网页检索。界面视觉对齐津梁中转站本站的 worldtree 主题。未附开源许可证。
+
+[返回项目地图](#项目地图)
+
+<a id="ai-laoyou-baoliaoren"></a>
+
+### AI老友爆料人（AI Old Friend Leak Desk） · [项目仓库 ↗](https://github.com/alistrode/ai-laoyou-baoliaoren)
+
+把 AI 行业新闻当天排成报纸，先取原文全文，再做中文标题与摘要的译笔，最后生成可下载的 Markdown 日报。
+
+- **雪窗报房版式：**报头、双线、A01–A08 版次、头版主稿与本期提要、双栏导语、脚注、按语、译笔、读数图表、值班表与采编簿；支持昼读/夜读与 390px 移动端。
+- **读全文：**27 路公开来源（第一方、媒体、GitHub Releases、Google News 索引、Hacker News）；Google News 链接还原后抽取完整正文，拿不到正文的条目不进版面。
+- **译笔与来源标签：**英文标题/摘要机器初译，产品名保护并轻度润色，同时保留原题；只保留官方发布 / 多源对读 / 单一信源 / 原文已阅等来源标签。
+- **三页与桌面入口：**头版、线索台、信源台；三枚雪窗图标与三枚桌面快捷方式原文件位于 `src/shortcuts/`。
+
+**分发：**当前为源码交付，无 Windows 自包含分发包；需 Node.js 20+，在 `src/` 执行 `npm install`、`npm run collect`、`npm start`，默认打开 `http://127.0.0.1:4190`。仓库不包含 `node_modules`、运行时数据、第三方全文、缓存或日志。详见 [src/README.md](https://github.com/alistrode/ai-laoyou-baoliaoren/tree/main/src)。
+
+**来源：**独立实现；Google News 还原使用 `google-news-url-decoder`，正文抽取使用 `@extractus/article-extractor`，外电译笔使用 `node-google-translator` 与 MyMemory 兜底；界面视觉对齐津梁中转站本站的 worldtree 主题，三枚图标为 AI老友新绘。未附开源许可证。
 
 [返回项目地图](#项目地图)
 
