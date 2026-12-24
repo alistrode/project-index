@@ -1,6 +1,6 @@
 # alistrode 项目索引 · Project Index
 
-本页介绍 alistrode 各项目的定位、主要功能、分发包与代码来源。更新日期：2026-12-19。
+本页介绍 alistrode 各项目的定位、主要功能、分发包与代码来源。更新日期：2026-12-25。
 
 ## 项目地图
 
@@ -23,7 +23,7 @@
 - [历法台（Lifa）](#lifa) — 以津梁为地块，观太阳、太阴、群星、居舍、水文、天地、四季的本地观象台。
 - [纸飞机机器人（PaperPlane Bot）](#paperplane-bot) — Telegram 群管理、私聊客服工单、自助发卡、广播与定时推送的机器人。
 - [津梁中控台（Jinliang Console）](#jinliang-console) — 盯收录申请进度与站点匿名可审阅性的本地中控面板。
-- [比价雷达（PriceRadar）](#price-radar) — 卡网 AI 订阅与谷歌 Gemini / GLM API 中转的公开价格比价工具。
+- [比价雷达（PriceRadar）](#price-radar) — 卡网 AI 订阅与谷歌 / GLM / DeepSeek / Kimi API 中转及破甲专区的公开价格比价工具。
 - [津梁token经济眼（Jinliang Token Eye）](#jinliang-token-eye) — 监测中国 AI API 中转与词元经济的宏观数据观测台。
 - [AI老友爆料人（AI Old Friend Leak Desk）](#ai-laoyou-baoliaoren) — 雪窗报房式每日 AI 行业内参：读全文、做译笔、排报纸。
 - [待整理项目（Pending Project）](#pending) — 尚待补充项目资料的仓库入口。
@@ -53,7 +53,7 @@
 | [历法台（Lifa）](#lifa) | 有包：Windows x64 | — | 独立实现；图标来自 Lucide（ISC）与 Fluent UI System Icons（MIT），后组合改色 | 星空星盘观象；太阴为主、群星为辅；七象与地块；数据越阈生节气；生产活动与手记 |
 | [纸飞机机器人（PaperPlane Bot）](#paperplane-bot) | 有包：Windows x64 | — | 独立实现；aiogram 3.22、aiohttp、SQLite 等依赖 | 群管理、客服工单、卡密商品与订单、人工收款 / 回调验签、广播与定时推送 |
 | [津梁中控台（Jinliang Console）](#jinliang-console) | 有包：Windows x64 | — | 独立实现；参考 Uptime Kuma、Gatus 与各榜单站站长中心的呈现方式 | 收录申请台账与回执；7 个端点匿名自检与历史；投稿素材；纯本地零依赖 |
-| [比价雷达（PriceRadar）](#price-radar) | 有包：Windows x64 | — | 独立实现；界面结构参考 priceai.cc；数据来自 OpenPrice、PriceAI、Jvlang 与 OpenRouter | 卡网订阅比价、Top 30、定时抓取；谷歌 Gemini 4 与 GLM 5.x 中转比价与倍率 |
+| [比价雷达（PriceRadar）](#price-radar) | 有包：Windows x64（v1.5.0） | — | 独立实现；界面结构参考 priceai.cc；数据来自 OpenPrice、PriceAI、Jvlang 与 OpenRouter | 卡网订阅比价、Top 30、定时抓取；谷歌 / GLM / DeepSeek / Kimi 中转比价；DeepSeek 破甲专区 |
 | [津梁token经济眼（Jinliang Token Eye）](#jinliang-token-eye) | 有包：Windows x64 | — | 独立实现；数据来自 Nasdaq、SEC、Treasury、BLS、国家统计局、Jvlang、OpenRouter 与公开检索 | 纳指与 AI 纳指、巨头账本、词元潮汐、中转图谱、利润与吞吐；Gemini 中转倍率台与同行情报简报 |
 | [AI老友爆料人（AI Old Friend Leak Desk）](#ai-laoyou-baoliaoren) | 没包：源码交付（Node.js 20+） | — | 独立实现；正文抽取、Google News 解码与翻译使用社区依赖；界面视觉对齐津梁 worldtree 主题 | 雪窗报房纸媒版式；27 源；全文抽取与中文译笔；线索台 / 信源台；三枚桌面快捷方式 |
 | [待整理项目（Pending Project）](#pending) | 没包 | 没传完 | 待补充 | 项目名称、功能与来源待补充 |
@@ -403,15 +403,17 @@ Telegram 全功能机器人：在私聊与群组里处理群管理、客服工�
 
 ### 比价雷达（PriceRadar） · [项目仓库 ↗](https://github.com/alistrode/price-radar)
 
-卡网（发卡网）AI 订阅与谷歌 Gemini / GLM API 中转的公开价格比价工具，数据落在本地 SQLite，不参与交易。
+卡网（发卡网）AI 订阅与谷歌 / GLM / DeepSeek / Kimi API 中转的公开价格比价工具，v1.5 在 DeepSeek 中转新增「破甲专区」；数据落在本地 SQLite，不参与交易。
 
 - **卡网订阅比价：**商家地址总库、标准商品最低价、质保/库存/渠道、单商品全部报价；支持一键最低价 Top 30 与新鲜度标记。
 - **谷歌中转：**`#/google` 对照 Jvlang 稳定榜 198 家站点；76 家逐站审计中有 71 家可解析 Gemini 4 token 报价（共 227 条，Neon / Carbon / Argon / Hydrogen），官方参考价来自 OpenRouter；按输入 70% / 输出 30% 计算倍率。
 - **GLM 中转：**`#/glm` 对照 Jvlang 每日存活榜 357 家稳定站；其中 144 家可解析 GLM 5.4 / 5.3 / 5.3-Flash / 5.2 / 5.1 的 token 报价（共 443 条），官方参考价来自 OpenRouter；同样按输入 70% / 输出 30% 计算倍率，站内公开报价与活动分组需小额实测。
+- **DeepSeek 中转：**`#/deepseek` 覆盖 DeepSeek V4 Pro 0813（87 家）与 V4.1 Flash（83 家），共 109 站 / 170 条公开报价；另有 **破甲专区** `#/deepseek?view=jailbreak`，逐站扫描 Jvlang 稳定站的公开 `/api/pricing`，按模型名、分组与描述里的破甲 / 越狱 / 去审查 / uncensored / abliterated / 安全研究等标记识别。首轮命中 14 家在线站点 + 1 条历史线索、共 52 条线路（39 条按 Token、12 条按次、1 条仅名称命中）；只代表公开报价标记，不验证模型权重、实际破甲效果或可用性。支持页内「重扫破甲线路」，约 2 分钟更新 `data/deepseek/jailbreak.json`。
+- **Kimi 中转：**`#/kimi` 覆盖 K3.1 Pro（47 家）/ K3（107 家）/ K2.6（74 家）/ K2.7 Code（63 家），共 136 站 / 291 条公开报价；官方参考价来自 OpenRouter，按输入 70% / 输出 30% 计算倍率。
 - **定时抓取与安全阀：**选中商家 10 分钟级刷新、L2 聚合源定时更新、请求域名限速/熔断；公开报价不是成交价，不验证 API 真实性或资金安全。
 - **自包含运行：**Node.js 原生实现，零 npm 依赖、无需构建；本地只监听 `127.0.0.1:8787`。
 
-**分发：** [Windows x64 自包含包](https://github.com/alistrode/price-radar/releases) 内置 Node.js 24.22.3 运行时，解压后双击 `start.cmd`，打开 `http://127.0.0.1:8787`；源码运行需 Node.js ≥ 22.5。真实数据库、日志、LXD 授权文件、导出与本机代理配置不随仓库或分发包上传；谷歌与 GLM 中转的公开调研快照分别随 `data/google/`、`data/glm/` 分发。
+**分发：** [Windows x64 自包含包 v1.5.0](https://github.com/alistrode/price-radar/releases/tag/v1.5.0) 内置 Node.js 24.22.3 运行时，解压后双击 `start.cmd`，打开 `http://127.0.0.1:8787`；源码运行需 Node.js ≥ 22.5。真实数据库、日志、LXD 授权文件、导出与本机代理配置不随仓库或分发包上传；谷歌 / GLM / DeepSeek / Kimi 的公开调研快照分别随 `data/google/`、`data/glm/`、`data/deepseek/`、`data/kimi/` 分发；仓库带 `release/PriceRadar-1.5.0-win10-x64.zip` 及 `PACKAGE.json` 源码提交校验。
 
 **来源：** 独立实现；界面与交互结构参考 `priceai.cc/channels` 的浅色数据表格风格，逐项对照见 `CLONE_REPORT.md`。数据来自 OpenPrice、PriceAI、16688、独角数卡、Jvlang 与 OpenRouter。未附开源许可证。
 
