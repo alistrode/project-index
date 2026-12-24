@@ -53,7 +53,7 @@
 | [历法台（Lifa）](#lifa) | 有包：Windows x64 | — | 独立实现；图标来自 Lucide（ISC）与 Fluent UI System Icons（MIT），后组合改色 | 星空星盘观象；太阴为主、群星为辅；七象与地块；数据越阈生节气；生产活动与手记 |
 | [纸飞机机器人（PaperPlane Bot）](#paperplane-bot) | 有包：Windows x64 | — | 独立实现；aiogram 3.22、aiohttp、SQLite 等依赖 | 群管理、客服工单、卡密商品与订单、人工收款 / 回调验签、广播与定时推送 |
 | [津梁中控台（Jinliang Console）](#jinliang-console) | 有包：Windows x64 | — | 独立实现；参考 Uptime Kuma、Gatus 与各榜单站站长中心的呈现方式 | 收录申请台账与回执；7 个端点匿名自检与历史；投稿素材；纯本地零依赖 |
-| [比价雷达（PriceRadar）](#price-radar) | 有包：Windows x64（v1.5.0） | — | 独立实现；界面结构参考 priceai.cc；数据来自 OpenPrice、PriceAI、Jvlang 与 OpenRouter | 卡网订阅比价、Top 30、定时抓取；谷歌 / GLM / DeepSeek / Kimi 中转比价；DeepSeek 破甲专区 |
+| [比价雷达（PriceRadar）](#price-radar) | 有包：Windows x64（v1.5.1） | — | 独立实现；界面结构参考 priceai.cc；数据来自 OpenPrice、PriceAI、Jvlang 与 OpenRouter | 卡网订阅比价、Top 30、定时抓取；谷歌 / GLM / DeepSeek / Kimi 中转比价；DeepSeek 破甲专区，启动默认直达 |
 | [津梁token经济眼（Jinliang Token Eye）](#jinliang-token-eye) | 有包：Windows x64 | — | 独立实现；数据来自 Nasdaq、SEC、Treasury、BLS、国家统计局、Jvlang、OpenRouter 与公开检索 | 纳指与 AI 纳指、巨头账本、词元潮汐、中转图谱、利润与吞吐；Gemini 中转倍率台与同行情报简报 |
 | [AI老友爆料人（AI Old Friend Leak Desk）](#ai-laoyou-baoliaoren) | 没包：源码交付（Node.js 20+） | — | 独立实现；正文抽取、Google News 解码与翻译使用社区依赖；界面视觉对齐津梁 worldtree 主题 | 雪窗报房纸媒版式；27 源；全文抽取与中文译笔；线索台 / 信源台；三枚桌面快捷方式 |
 | [待整理项目（Pending Project）](#pending) | 没包 | 没传完 | 待补充 | 项目名称、功能与来源待补充 |
@@ -413,7 +413,7 @@ Telegram 全功能机器人：在私聊与群组里处理群管理、客服工�
 - **定时抓取与安全阀：**选中商家 10 分钟级刷新、L2 聚合源定时更新、请求域名限速/熔断；公开报价不是成交价，不验证 API 真实性或资金安全。
 - **自包含运行：**Node.js 原生实现，零 npm 依赖、无需构建；本地只监听 `127.0.0.1:8787`。
 
-**分发：** [Windows x64 自包含包 v1.5.0](https://github.com/alistrode/price-radar/releases/tag/v1.5.0) 内置 Node.js 24.22.3 运行时，解压后双击 `start.cmd`，打开 `http://127.0.0.1:8787`；源码运行需 Node.js ≥ 22.5。真实数据库、日志、LXD 授权文件、导出与本机代理配置不随仓库或分发包上传；谷歌 / GLM / DeepSeek / Kimi 的公开调研快照分别随 `data/google/`、`data/glm/`、`data/deepseek/`、`data/kimi/` 分发；仓库带 `release/PriceRadar-1.5.0-win10-x64.zip` 及 `PACKAGE.json` 源码提交校验。
+**分发：** [Windows x64 自包含包 v1.5.1](https://github.com/alistrode/price-radar/releases/tag/v1.5.1) 内置 Node.js 24.22.3 运行时，解压后双击 `start.cmd`，默认打开破甲专区 `http://127.0.0.1:8787/#/deepseek?view=jailbreak`；源码运行需 Node.js ≥ 22.5。真实数据库、日志、LXD 授权文件、导出与本机代理配置不随仓库或分发包上传；谷歌 / GLM / DeepSeek / Kimi 的公开调研快照分别随 `data/google/`、`data/glm/`、`data/deepseek/`、`data/kimi/` 分发；仓库带 `release/PriceRadar-1.5.1-win10-x64.zip` 及 `PACKAGE.json` 源码提交校验。
 
 **来源：** 独立实现；界面与交互结构参考 `priceai.cc/channels` 的浅色数据表格风格，逐项对照见 `CLONE_REPORT.md`。数据来自 OpenPrice、PriceAI、16688、独角数卡、Jvlang 与 OpenRouter。未附开源许可证。
 
