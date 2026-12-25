@@ -26,6 +26,7 @@
 - [比价雷达（PriceRadar）](#price-radar) — 卡网 AI 订阅与谷歌 / GLM / DeepSeek / Kimi API 中转及破甲专区的公开价格比价工具。
 - [津梁token经济眼（Jinliang Token Eye）](#jinliang-token-eye) — 监测中国 AI API 中转与词元经济的宏观数据观测台。
 - [AI老友爆料人（AI Old Friend Leak Desk）](#ai-laoyou-baoliaoren) — 雪窗报房式每日 AI 行业内参：读全文、做译笔、排报纸。
+- [津梁用户管理（Jinliang Users）](#jinliang-users) — 环境20 管理员桌面控制台：客户、流量、转化、留存、财务、内容体验与风控。
 - [待整理项目（Pending Project）](#pending) — 尚待补充项目资料的仓库入口。
 
 ## 项目对照表
@@ -56,6 +57,7 @@
 | [比价雷达（PriceRadar）](#price-radar) | 有包：Windows x64（v1.5.1） | — | 独立实现；界面结构参考 priceai.cc；数据来自 OpenPrice、PriceAI、Jvlang 与 OpenRouter | 卡网订阅比价、Top 30、定时抓取；谷歌 / GLM / DeepSeek / Kimi 中转比价；DeepSeek 破甲专区，启动默认直达 |
 | [津梁token经济眼（Jinliang Token Eye）](#jinliang-token-eye) | 有包：Windows x64 | — | 独立实现；数据来自 Nasdaq、SEC、Treasury、BLS、国家统计局、Jvlang、OpenRouter 与公开检索 | 纳指与 AI 纳指、巨头账本、词元潮汐、中转图谱、利润与吞吐；Gemini 中转倍率台与同行情报简报 |
 | [AI老友爆料人（AI Old Friend Leak Desk）](#ai-laoyou-baoliaoren) | 没包：源码交付（Node.js 20+） | — | 独立实现；正文抽取、Google News 解码与翻译使用社区依赖；界面视觉对齐津梁 worldtree 主题 | 雪窗报房纸媒版式；27 源；全文抽取与中文译笔；线索台 / 信源台；三枚桌面快捷方式 |
+| [津梁用户管理（Jinliang Users）](#jinliang-users) | 有包：Windows x64（内置 Python 3.14 + GTK3 界面运行时） | — | 独立实现；GTK3 / PyGObject / Cairo 界面与图表，运行时取自 MSYS2 UCRT64 | 18 页管理员桌面控制台；52 张自绘统计图表；客户、流量、转化、留存、财务、内容体验与风控；受审计写操作二次确认；原桌面快捷方式随包 |
 | [待整理项目（Pending Project）](#pending) | 没包 | 没传完 | 待补充 | 项目名称、功能与来源待补充 |
 
 ## 项目介绍
@@ -450,6 +452,25 @@ Telegram 全功能机器人：在私聊与群组里处理群管理、客服工�
 **分发：**当前为源码交付，无 Windows 自包含分发包；需 Node.js 20+，在 `src/` 执行 `npm install`、`npm run collect`、`npm start`，默认打开 `http://127.0.0.1:4190`。仓库不包含 `node_modules`、运行时数据、第三方全文、缓存或日志。详见 [src/README.md](https://github.com/alistrode/ai-laoyou-baoliaoren/tree/main/src)。
 
 **来源：**独立实现；Google News 还原使用 `google-news-url-decoder`，正文抽取使用 `@extractus/article-extractor`，外电译笔使用 `node-google-translator` 与 MyMemory 兜底；界面视觉对齐津梁中转站本站的 worldtree 主题，三枚图标为 AI老友新绘。未附开源许可证。
+
+[返回项目地图](#项目地图)
+
+<a id="jinliang-users"></a>
+
+### 津梁用户管理（Jinliang Users） · [项目仓库 ↗](https://github.com/alistrode/jinliang-users)
+
+面向津梁中转站运营管理员的 Windows 原生桌面控制台，在一个 GTK3 窗口内查看环境20 的客户、流量、入口点击、转化、留存、财务、内容体验与风控读数，并经二次确认完成受审计的账户与财务操作。
+
+- **客户与账户：**总览 KPI 与 EWMA(λ=0.94) ±2σ 波动带；用户主档按角色、付费状态筛选，余额 ECDF、注册与余额 Top；账本流水、充值订单（联系人由服务端脱敏）、兑换码、测试单独立账与对账提示；支持导出与双击联动筛选。
+- **流量与获客：**人类页面 PV、来源渠道、双端设备、热门页面、状态码与热门 API；非人类占比 Shewhart 3σ 控制图、爬虫来源与被爬路径、扫描器与高频 404；双端入口曝光、点击率 Wilson 95% 区间、平均停留；站内可观测的搜索来源份额与搜索爬虫抓取。
+- **增长与经营：**同周期注册用户「注册 → 登录 → API 活跃 → 消费」转化链与阶段转化率 Wilson 区间；注册队列留存热力图、RFM 与消费分层、首次消费 Kaplan–Meier 生存曲线；客户消费时间序列与 EWMA 带、供需观察曲线（账本反推，非因果）、洛伦兹曲线 / 基尼 / HHI / CR、模型单位经济与需求结构；会话轮次、回复结果、用户标签、模型体验与回复字数 ECDF。
+- **运营工具：**风控线索与数据新鲜度（仅提示，不自动处置）；批量签发兑换码与流水纠错（1.05 倍计扣）；管理员权限链接签发、重命名、启停与删除；群监测（隔离样本验收，线上接入待完成）；上游余额哨塔（每 30 秒查服务器快照）。
+- **图表与视觉：**界面视觉对齐津梁 worldtree 主题，52 张图表全部由 Cairo 自绘；验收记录逐项列出今日 / 本周 / 本月读数项数与结果：50 张来自实际接口，群监测 2 张使用未写入业务库的隔离样本；未做逐像素人工比对。
+- **数据与写操作：**读数经环境20 现有的只读聚合与管理员接口实时获取，不落盘、不以假数据替代缺失接口；写操作只沿用创建账户、签发兑换码、账本纠错、管理员权限链接与管理员会话查询等既有受审计入口，全部二次确认，结果未确认时不自动重试。仓库与分发包不含业务数据、账号 / 联系方式、会话原文、管理员链接或令牌、Cookie、密钥、SSH / 代理配置、日志或私有截图。
+
+**分发：** [Windows x64 自包含分发包 v1.0.0](https://github.com/alistrode/jinliang-users/releases/tag/v1.0.0)（Git LFS；`release/` 同时提供 zip、`.sha256`、`SHA256SUMS`、`PACKAGE.json`）内置 Python 3.14.11 + GTK 3.24.52 / PyGObject 3.58.2 / pycairo 1.29.2 界面运行时与完整源码、品牌图标和经用户确认的 `shortcuts/用户管理.lnk` 原文件，解压后双击 `start.cmd`。分发包自包含的是界面运行时：业务数据仍依赖原机 `%LOCALAPPDATA%\SSH20` 适配器与本机 Python 3.12，不随仓库或分发包提供；包内 `client.py` / `backend.py` 在相对布局不存在时回退到 `%LOCALAPPDATA%`，原机任意解压目录可启动并装载 18 页。源码运行、接口与打包脚本见 [src/README.md](https://github.com/alistrode/jinliang-users/tree/main/src)。
+
+**来源：**独立实现；界面与图表基于 GTK3 / PyGObject / Cairo，运行时取自 MSYS2 UCRT64 发行包；字体为 Ubuntu Sans（UFL-1.0）与 Noto Sans CJK（OFL-1.1），主题为 Yaru（GPL-3.0+），许可文本随包保留。未附开源许可证。
 
 [返回项目地图](#项目地图)
 
